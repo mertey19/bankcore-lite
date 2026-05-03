@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.bankcore.controller.AccountManagementController">
+    <VBox spacing="14" styleClass="root-pane">
+        <padding><Insets bottom="16" left="16" right="16" top="16"/></padding>
+        <Label styleClass="title" text="Accounts"/>
+        <HBox spacing="10">
+            <TextField fx:id="searchField" prefWidth="260" promptText="Account number"/>
+            <Button onAction="#search" text="Search"/>
+            <Button onAction="#showAll" styleClass="button-secondary" text="All"/>
+        </HBox>
+        <TableView fx:id="table" prefHeight="240">
+            <columns>
+                <TableColumn fx:id="colNumber" text="Number" prefWidth="120"/>
+                <TableColumn fx:id="colCustId" text="Cust ID" prefWidth="70"/>
+                <TableColumn fx:id="colType" text="Type" prefWidth="80"/>
+                <TableColumn fx:id="colBalance" text="Balance" prefWidth="100"/>
+                <TableColumn fx:id="colCurrency" text="CCY" prefWidth="50"/>
+                <TableColumn fx:id="colStatus" text="Status" prefWidth="80"/>
+            </columns>
+        </TableView>
+        <VBox spacing="8" styleClass="card">
+            <Label styleClass="subtitle" text="Create"/>
+            <HBox spacing="10">
+                <ComboBox fx:id="customerCombo" prefWidth="260" promptText="Customer"/>
+                <ComboBox fx:id="typeCombo" prefWidth="110"/>
+                <TextField fx:id="currencyField" prefWidth="70" promptText="USD"/>
+                <Button onAction="#create" text="Create"/>
+            </HBox>
+            <HBox spacing="10">
+                <Button onAction="#freeze" styleClass="button-secondary" text="Freeze"/>
+                <Button onAction="#unfreeze" styleClass="button-secondary" text="Unfreeze"/>
+                <Button onAction="#closeAcc" styleClass="button-secondary" text="Close (balance 0)"/>
+            </HBox>
+        </VBox>
+    </VBox>
+</ScrollPane>

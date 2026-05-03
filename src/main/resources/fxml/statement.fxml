@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.bankcore.controller.StatementController"
+      spacing="12" styleClass="root-pane">
+    <padding><Insets bottom="16" left="16" right="16" top="16"/></padding>
+    <Label styleClass="title" text="Statement export"/>
+    <VBox maxWidth="460" spacing="10" styleClass="card">
+        <ComboBox fx:id="accountCombo" prefWidth="380" promptText="Account"/>
+        <HBox spacing="10">
+            <DatePicker fx:id="fromPicker"/>
+            <DatePicker fx:id="toPicker"/>
+        </HBox>
+        <ComboBox fx:id="formatCombo" prefWidth="180"/>
+        <Button onAction="#export" text="Save to file"/>
+        <Label fx:id="hintLabel" styleClass="hint"
+               text="CSV, TXT, or PDF. PDF uses Helvetica (ASCII-safe)."/>
+    </VBox>
+</VBox>

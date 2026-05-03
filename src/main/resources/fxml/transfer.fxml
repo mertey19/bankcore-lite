@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.bankcore.controller.TransferController"
+      spacing="12" styleClass="root-pane">
+    <padding><Insets bottom="16" left="16" right="16" top="16"/></padding>
+    <Label styleClass="title" text="Transfer"/>
+    <VBox maxWidth="480" spacing="10" styleClass="card">
+        <ComboBox fx:id="fromCombo" prefWidth="400" promptText="From account"/>
+        <TextField fx:id="toAccountNumberField" promptText="Recipient account number"/>
+        <TextField fx:id="amountField" promptText="Amount"/>
+        <TextField fx:id="descriptionField" promptText="Description (optional)"/>
+        <Button onAction="#transfer" text="Confirm transfer"/>
+        <Label fx:id="msg" managed="false" styleClass="error-text" visible="false" wrapText="true"/>
+    </VBox>
+</VBox>

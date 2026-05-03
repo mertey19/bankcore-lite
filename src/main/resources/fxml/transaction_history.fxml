@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.bankcore.controller.TransactionHistoryController"
+      spacing="12" styleClass="root-pane">
+    <padding><Insets bottom="16" left="16" right="16" top="16"/></padding>
+    <Label styleClass="title" text="Transaction history"/>
+    <HBox spacing="10">
+        <ComboBox fx:id="accountCombo" prefWidth="240"/>
+        <DatePicker fx:id="fromPicker"/>
+        <DatePicker fx:id="toPicker"/>
+        <ComboBox fx:id="typeCombo" prefWidth="120"/>
+        <Button onAction="#load" text="Load"/>
+    </HBox>
+    <TableView fx:id="table" prefHeight="400" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colWhen" text="When" prefWidth="140"/>
+            <TableColumn fx:id="colType" text="Type" prefWidth="100"/>
+            <TableColumn fx:id="colAmt" text="Amount" prefWidth="90"/>
+            <TableColumn fx:id="colDesc" text="Description" prefWidth="260"/>
+            <TableColumn fx:id="colStat" text="Status" prefWidth="60"/>
+        </columns>
+    </TableView>
+</VBox>

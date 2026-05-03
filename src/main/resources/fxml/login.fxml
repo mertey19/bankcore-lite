@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.bankcore.controller.LoginController"
+            styleClass="root-pane"
+            stylesheets="@../styles/dark-theme.css">
+    <center>
+        <VBox alignment="CENTER" spacing="14" styleClass="card" maxWidth="400">
+            <padding><Insets bottom="24" left="28" right="28" top="24"/></padding>
+            <Label styleClass="title" text="BankCore Lite"/>
+            <Label styleClass="subtitle" text="Educational banking simulation"/>
+            <TextField fx:id="usernameField" promptText="Username"/>
+            <PasswordField fx:id="passwordField" promptText="Password"/>
+            <Label fx:id="errorLabel" managed="false" styleClass="error-text" visible="false" wrapText="true"/>
+            <Button defaultButton="true" onAction="#handleLogin" text="Sign in"/>
+        </VBox>
+    </center>
+</BorderPane>

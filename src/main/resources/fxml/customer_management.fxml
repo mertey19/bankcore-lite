@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.bankcore.controller.CustomerManagementController">
+    <VBox spacing="14" styleClass="root-pane">
+        <padding><Insets bottom="16" left="16" right="16" top="16"/></padding>
+        <Label styleClass="title" text="Customers"/>
+        <HBox spacing="10">
+            <TextField fx:id="searchField" prefWidth="300" promptText="Search"/>
+            <Button onAction="#search" text="Search"/>
+            <Button onAction="#showAll" styleClass="button-secondary" text="All"/>
+        </HBox>
+        <TableView fx:id="table" prefHeight="220">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+                <TableColumn fx:id="colName" text="Name" prefWidth="160"/>
+                <TableColumn fx:id="colEmail" text="Email" prefWidth="180"/>
+                <TableColumn fx:id="colPhone" text="Phone" prefWidth="100"/>
+                <TableColumn fx:id="colNid" text="National ID" prefWidth="100"/>
+                <TableColumn fx:id="colStatus" text="Status" prefWidth="70"/>
+            </columns>
+        </TableView>
+        <VBox spacing="8" styleClass="card">
+            <Label styleClass="subtitle" text="New customer + portal login"/>
+            <GridPane hgap="8" vgap="8">
+                <columnConstraints>
+                    <ColumnConstraints minWidth="120"/>
+                    <ColumnConstraints hgrow="ALWAYS" minWidth="220"/>
+                </columnConstraints>
+                <Label text="First" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <TextField fx:id="firstNameField" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                <Label text="Last" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <TextField fx:id="lastNameField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                <Label text="Email" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <TextField fx:id="emailField" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                <Label text="Phone" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                <TextField fx:id="phoneField" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                <Label text="National ID" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                <TextField fx:id="nationalIdField" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                <Label text="Username" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+                <TextField fx:id="usernameField" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+                <Label text="Password" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
+                <PasswordField fx:id="passwordField" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+                <Label text="Status" GridPane.columnIndex="0" GridPane.rowIndex="7"/>
+                <ComboBox fx:id="statusCombo" GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+            </GridPane>
+            <Button onAction="#create" text="Create"/>
+        </VBox>
+    </VBox>
+</ScrollPane>

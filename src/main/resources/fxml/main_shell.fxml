@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.bankcore.controller.MainShellController"
+            styleClass="root-pane"
+            stylesheets="@../styles/dark-theme.css">
+    <left>
+        <VBox spacing="8" styleClass="sidebar">
+            <padding><Insets bottom="16" left="16" right="16" top="16"/></padding>
+            <VBox fx:id="adminNav" managed="false" spacing="8" visible="false">
+                <Label styleClass="sidebar-title" text="Admin"/>
+                <Button onAction="#aDash" styleClass="nav-button" text="Dashboard"/>
+                <Button onAction="#aCust" styleClass="nav-button" text="Customers"/>
+                <Button onAction="#aAcc" styleClass="nav-button" text="Accounts"/>
+                <Button onAction="#aTrx" styleClass="nav-button" text="Transactions"/>
+            </VBox>
+            <VBox fx:id="customerNav" managed="false" spacing="8" visible="false">
+                <Label styleClass="sidebar-title" text="Customer"/>
+                <Button onAction="#cDash" styleClass="nav-button" text="Dashboard"/>
+                <Button onAction="#cXfer" styleClass="nav-button" text="Transfer"/>
+                <Button onAction="#cHist" styleClass="nav-button" text="History"/>
+                <Button onAction="#cStmt" styleClass="nav-button" text="Statement"/>
+            </VBox>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Label fx:id="userLabel" styleClass="hint"/>
+            <Label fx:id="roleLabel" styleClass="hint"/>
+            <Button onAction="#logout" styleClass="nav-button,button-secondary" text="Logout"/>
+        </VBox>
+    </left>
+    <center>
+        <StackPane fx:id="contentPane">
+            <padding><Insets bottom="12" left="12" right="12" top="12"/></padding>
+        </StackPane>
+    </center>
+</BorderPane>

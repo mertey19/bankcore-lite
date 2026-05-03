@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.bankcore.controller.SystemTransactionsController"
+      spacing="12" styleClass="root-pane">
+    <padding><Insets bottom="16" left="16" right="16" top="16"/></padding>
+    <Label styleClass="title" text="System transactions"/>
+    <HBox spacing="10">
+        <TextField fx:id="accountFilterField" prefWidth="90" promptText="Acc id"/>
+        <DatePicker fx:id="fromPicker"/>
+        <DatePicker fx:id="toPicker"/>
+        <ComboBox fx:id="typeCombo" prefWidth="130"/>
+        <Button onAction="#applyFilter" text="Apply"/>
+        <Button onAction="#clearFilters" styleClass="button-secondary" text="Clear"/>
+    </HBox>
+    <TableView fx:id="table" prefHeight="420" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="45"/>
+            <TableColumn fx:id="colWhen" text="When" prefWidth="135"/>
+            <TableColumn fx:id="colType" text="Type" prefWidth="100"/>
+            <TableColumn fx:id="colSrc" text="Src" prefWidth="55"/>
+            <TableColumn fx:id="colTgt" text="Tgt" prefWidth="55"/>
+            <TableColumn fx:id="colAmt" text="Amount" prefWidth="90"/>
+            <TableColumn fx:id="colDesc" text="Description" prefWidth="200"/>
+            <TableColumn fx:id="colStat" text="St" prefWidth="50"/>
+        </columns>
+    </TableView>
+</VBox>
